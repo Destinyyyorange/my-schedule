@@ -76,8 +76,8 @@ const PLAN={A:['全身力量 A',[['squat','深蹲','2–3 组 × 8–12 次'],['
 const S={tab:'today',day:today(),ym:today().slice(0,7),course:'',as:null,pr:null,done:{},set:{start:'17:15',paused:false,skip:[],names:{},gc:{}}},M={};let mcp=null,db=null,base='',ready=false,edit=null,err='';
 const SKIP=['2026-12-25'];
 const code=t=>(t.match(/\b(\d{3}[A-B]?)\b/)||[])[1];
-const TAG='「我的日程」类型：上课',TC={class:'',work:'11',fun:'5',fit:'4',other:''};
-function cat(e){const c=String(e.colorId||'');return c==='5'?'fun':c==='11'?'work':c==='4'?'fit':(e.description||'').includes(TAG)?'class':/^[A-Z]{4,9}\s?\d{3}/.test(e.summary||'')?'class':'other'}
+const TAG='「我的日程」类型：上课',TC={class:'',work:'11',fun:'5',fit:'4',other:'2'};
+function cat(e){const c=String(e.colorId||'');return c==='5'?'fun':c==='11'?'work':c==='4'?'fit':c==='2'?'other':(e.description||'').includes(TAG)?'class':/^[A-Z]{4,9}\s?\d{3}/.test(e.summary||'')?'class':'other'}
 function norm(e){const all=!e.start.dateTime,a=all?D(e.start.date):new Date(e.start.dateTime),b=all?D(e.end.date):new Date(e.end.dateTime);const k=(/我的日程.*类型 ([ABC])/s.exec(e.description||'')||[])[1]||'';return{id:e.id,k,t:e.summary||'无标题',place:e.location||'',desc:e.description||'',loc:e.location||(k&&!all?Math.round((b-a)/6e4)+' 分钟':''),a,b,all,c:cat(e),h:all?0:(b-a)/36e5,rec:!!e.recurringEventId,ppl:e.organizer?.self===false||(e.attendees||[]).some(p=>!p.self)}}
 /* calendar: one live watch per month */
 function need(ym){if(!mcp||M[ym])return;const m=M[ym]={ev:null},[y,k]=ym.split('-').map(Number),input={startTime:ym+'-01T00:00:00',endTime:ds(new Date(y,k,1))+'T00:00:00',pageSize:250,orderBy:'startTime'};
