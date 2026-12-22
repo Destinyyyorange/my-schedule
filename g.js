@@ -36,7 +36,7 @@ function login() {
 function bar() {
   const b = $('auth'); if (!b) return;
   b.hidden = valid() && !authErr;
-  $('authT').textContent = authErr || (tok ? '授权过期了，点一下重新连接（通常不用再输密码）。' : '连接 Google 后才能同步日程，记录也会保存到你的 Google Drive。');
+  $('authT').textContent = authErr || (tok ? '授权过期了，点一下重新连接。' : '连接 Google 后才能同步日程，记录也会保存到你的 Google Drive。');
 }
 function expired() { tok = null; ls.set('g.tok', null); bar() }
 document.addEventListener('DOMContentLoaded', () => { $('authBtn').onclick = login; bar() });
