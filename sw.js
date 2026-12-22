@@ -1,5 +1,5 @@
 /* Own files: network first, phone copy when offline. Fonts: phone copy first. Keeps the app's own files on the phone so it opens offline. Google data is never cached here. */
-const V='v25',SHELL=['./','index.html','g.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','s1.png','s2.png','s3.png','s4.png','s5.png','s6.png','s7.png'];
+const V='v26',SHELL=['./','index.html','g.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','s1.png','s2.png','s3.png','s4.png','s5.png','s6.png','s7.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET')return;
