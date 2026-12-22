@@ -63,9 +63,9 @@ async function call(tool, i) {
     const r = await api(CAL + '?' + q);
     return {events: r.items || [], nextPageToken: r.nextPageToken};
   }
-  if (tool === 'create_event') return api(CAL, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({summary: i.summary, description: i.description, colorId: i.colorId, start: when(i.startTime), end: when(i.endTime)})});
+  if (tool === 'create_event') return api(CAL, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({summary: i.summary, description: i.description, colorId: i.colorId, location: i.location || undefined, start: when(i.startTime), end: when(i.endTime)})});
   if (tool === 'update_event') {
-    const b = {}; if (i.summary != null) b.summary = i.summary; if (i.startTime) { b.start = when(i.startTime); b.end = when(i.endTime) }
+    const b = {}; if (i.summary != null) b.summary = i.summary; if (i.location != null) b.location = i.location; if (i.startTime) { b.start = when(i.startTime); b.end = when(i.endTime) }
     return api(CAL + '/' + encodeURIComponent(i.eventId), {method: 'PATCH', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(b)});
   }
   if (tool === 'delete_event') return api(CAL + '/' + encodeURIComponent(i.eventId), {method: 'DELETE'});
