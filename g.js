@@ -125,13 +125,6 @@ const db = {collection(p) { const c = name(p); return {
   onSnapshot(f) { (L[c] ||= []).push(f); setTimeout(() => emit(c), 0); return () => {} },
   doc: id => ({set: async d => put(c, id, JSON.parse(JSON.stringify(d))), delete: async () => put(c, id, null)}),
 }}};
-window.__imp = o => { let n = 0; const t = Date.now();
-  const add = (c, id, d) => { if (!id || !d) return; (st[c] ||= {})[id] = {d, t}; n++ };
-  (o.assignments || []).forEach(({id, ...d}) => add('assignments', id, d));
-  (o.prompts || []).forEach(({id, ...d}) => add('prompts', id, d));
-  Object.entries(o.done || {}).forEach(([id, d]) => add('done', id, d));
-  if (o.settings) add('settings', 'main', {...o.settings, gc: {}});
-  keep(); Object.keys(st).forEach(emit); dirty = true; push(); return n };
 if (valid()) pull().then(() => dirty && push()).catch(() => {});
 document.addEventListener('visibilitychange', () => { if (!document.hidden && valid()) pull().then(() => dirty && push()).catch(() => {}) });
 
