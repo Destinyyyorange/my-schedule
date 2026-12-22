@@ -33,7 +33,7 @@ main{padding:18px 16px 120px;display:grid;gap:18px}main>section{display:grid;gap
 <header><div><img id="stk" src="s1.jpg" alt=""><div><h1 id="ttl">我的日程</h1><p class="s" id="sub">正在读取 Google Calendar</p></div></div></header>
 <main><div id="auth" class="card row" hidden><span class="g s" id="authT">连接 Google 后才能同步日程，记录也会保存到你的 Google Drive。</span><button class="y" id="authBtn">连接 Google</button></div><div id="note" class="card row" hidden><span class="g s" id="noteT"></span><button id="retry">重试</button></div><section id="view" aria-live="off"></section></main>
 <style>
-nav{position:fixed;inset:auto 14px calc(12px + env(safe-area-inset-bottom));display:flex;gap:4px;padding:6px;background:#fff;border:2px solid var(--ink);border-radius:26px;z-index:5}
+nav{position:fixed;inset:auto 14px calc(12px + env(safe-area-inset-bottom) - var(--gap,0px));display:flex;gap:4px;padding:6px;background:#fff;border:2px solid var(--ink);border-radius:26px;z-index:5}
 nav a{flex:1;min-height:54px;display:grid;place-items:center;align-content:center;gap:2px;border-radius:20px;text-decoration:none;color:var(--sub);font-size:13px;font-weight:500}
 nav a[aria-current]{background:var(--butter);color:var(--ink);font-weight:700}
 nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -63,6 +63,8 @@ dialog form{display:grid;gap:12px}dialog label{display:grid;gap:4px;font-weight:
 <dialog id="dP"><form id="fP"><h2>提示词</h2><div class="two"><label>标题<input id="pTitle" required maxlength="60"></label><label>课程<input id="pCourse" maxlength="20" placeholder="通用"></label></div><label>内容<textarea id="pText" rows="8" required maxlength="8000"></textarea></label><div class="row"><button type="button" class="q del">删除</button><span class="g"></span><button type="button" class="x">取消</button><button class="y">保存</button></div></form></dialog>
 <dialog id="dE"><form id="fE"><h2>编辑日程</h2><p class="s" id="eInfo"></p><label>名称<input id="eName" required maxlength="200"></label><p class="s" id="eNote"></p><p id="eErr" role="alert" style="color:#7C483A;font-size:14px" hidden></p><div class="row"><button type="button" class="q del" id="eDel">删除</button><span class="g"></span><button type="button" class="x">取消</button><button class="y" id="eSave">保存</button></div></form></dialog>
 <dialog id="dW"><form id="fW"><h2 id="wT"></h2><p class="s">做完还留一点余力就好。哪里疼就停下。</p><div id="wL" style="display:grid;gap:12px"></div><div class="row"><span class="g"></span><button type="button" class="x">关闭</button><button class="y">保存并打勾</button></div></form></dialog>
+<script>/* iOS Home Screen apps can report a viewport that stops short of the screen bottom; pull the bar down by that gap */
+{const f=()=>{const p=innerHeight>innerWidth,h=p?Math.max(screen.height,screen.width):Math.min(screen.height,screen.width),g=navigator.standalone?h-innerHeight:0;document.documentElement.style.setProperty('--gap',(g>10&&g<80?g:0)+'px')};f();addEventListener('resize',f);addEventListener('orientationchange',()=>setTimeout(f,300))}</script>
 <script src="g.js"></script>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
